@@ -104,8 +104,8 @@ async function updateMetrics() {
         playerPing.labels(...labels).set(data.ping);
     }
 
-    serverTickets.labels(serverAddress, '1').set(data.raw.teams[0].tickets);
-    serverTickets.labels(serverAddress, '2').set(data.raw.teams[1].tickets);
+    serverTickets.labels(serverAddress, '1').set(data.raw.teams?.[0]?.tickets || -1);
+    serverTickets.labels(serverAddress, '2').set(data.raw.teams?.[1]?.tickets || -1);
     serverUptime.labels(serverAddress).set(data.raw.uptime);
     serverRoundtime.labels(serverAddress).set(data.raw.roundtime);
 }
